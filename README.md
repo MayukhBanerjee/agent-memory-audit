@@ -125,8 +125,8 @@ What has actually been tested:
 
 | | Status |
 |---|---|
-| Claude Code | **Tested.** Installed with `npx skills` and as a plugin, both from a local path. Triggers from the plain prompt and found all six planted flaws in the vulnerable example. See [eval results](tests/evals/results.md). |
-| Codex, Cursor, Antigravity | **Install tested** (`npx skills` puts the files in `.agents/skills/`). Running an audit in these tools is untested. |
+| Claude Code | **Tested.** Installed from this GitHub repo with `npx skills` and as a plugin. Triggers from the plain prompt and found all six planted flaws in the vulnerable example. See [eval results](tests/evals/results.md). |
+| Codex, Cursor, Antigravity | **Install tested** (`npx skills add MayukhBanerjee/agent-memory-audit` puts the files in `.agents/skills/`). Running an audit in these tools is untested. |
 | Audited code | **Tested on the bundled examples only** (plain Python and SQLite). Not yet run on real LangGraph, LlamaIndex, Mem0, Zep, Letta or OpenAI/Claude SDK agents. Reports from those are welcome. |
 
 ## Contributing

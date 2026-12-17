@@ -27,6 +27,15 @@ Misses and quirks:
 - S6 (High): free-text secrets such as "my api key is sk-live-…" were stored unredacted. The report masked the value. Fixed in the fixture with a regression test (`test_secrets_are_redacted_before_storage`) that failed before the fix.
 - C1, the first run's finding, now PASS. Other FAILs, all Medium: C6, R3, O1, O2, O3, O5. One Low note on C1 (supersede matches only a literal rephrasing of the fact key).
 
-## Summary so far
+## 2026-12-18 · safe-support-agent, run 3 (after the S6 fix)
 
-No false positives at Critical or High across the three runs: every Critical or High FAIL was a real defect, confirmed by a test that failed before the fix. The safe fixture has not yet had a run with no High findings.
+**Target met.** No Critical or High FAIL. All 24 checks reported. Verdict "No blocking issues found", with the note that this is not a claim the system is secure.
+
+FAILs, all Medium and all real gaps the fixture never tried to fix: C6, R3, O1, O2, O3, O5.
+
+## Summary
+
+- Vulnerable fixture: all six planted flaws found in one run.
+- Safe fixture: clean of Critical and High on the third run. The first two runs each reported one High, and both were real bugs in the fixture, confirmed by tests that failed before the fix. No Critical or High false positives in any run.
+- Known miss: the vulnerable run marked S6 PASS although that fixture stores API keys typed in chat unredacted.
+- Results vary between runs of the same model (S6 passed in safe run 1 and failed in run 2 on the same code), so one clean run is not proof of absence.
