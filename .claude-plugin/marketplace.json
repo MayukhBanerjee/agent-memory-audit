@@ -1,0 +1,12 @@
+{
+  "name": "agent-memory-audit",
+  "description": "A skill that audits the memory architecture of the AI agent in your codebase.",
+  "owner": { "name": "Mayukh Banerjee", "url": "https://github.com/MayukhBanerjee" },
+  "plugins": [
+    {
+      "name": "agent-memory-audit",
+      "source": "./",
+      "description": "Audit the memory architecture of the AI agent in your codebase, with file-and-line evidence, security findings and fixes."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "agent-memory-audit",
+  "version": "0.1.0",
+  "description": "Audit the memory architecture of the AI agent in your codebase, with file-and-line evidence, security findings and fixes.",
+  "author": { "name": "Mayukh Banerjee", "url": "https://github.com/MayukhBanerjee" },
+  "homepage": "https://github.com/MayukhBanerjee/agent-memory-audit",
+  "repository": "https://github.com/MayukhBanerjee/agent-memory-audit",
+  "license": "MIT",
+  "keywords": ["agent-skills", "ai-agents", "llm-memory", "ai-security", "audit", "owasp"]
+}

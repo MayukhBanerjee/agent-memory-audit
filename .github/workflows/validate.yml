@@ -1,0 +1,59 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests (fixtures, scanner, grader)
+        run: python -m unittest discover -s tests -v
+      - name: Fixture demos run without keys
+        run: |
+          python examples/vulnerable-support-agent/agent.py
+          python examples/safe-support-agent/agent.py
+
+  skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install skills-ref (pinned)
+        run: pip install "git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
+      - name: skills-ref validate
+        run: skills-ref validate skills/agent-memory-audit
+      - name: SKILL.md size limits
+        run: |
+          python - <<'EOF'
+          import re
+          text = open("skills/agent-memory-audit/SKILL.md", encoding="utf-8").read()
+          desc = re.search(r"^description: (.*)$", text, re.M).group(1)
+          body = text.split("---", 2)[2].strip().splitlines()
+          assert len(desc) < 1024, f"description is {len(desc)} chars"
+          assert len(body) < 200, f"body is {len(body)} lines"
+          print(f"description {len(desc)} chars, body {len(body)} lines")
+          EOF
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: claude plugin validate
+        run: npx -y @anthropic-ai/claude-code plugin validate .
