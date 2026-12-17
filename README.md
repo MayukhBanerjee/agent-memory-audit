@@ -42,21 +42,21 @@ Keep only the `-a` flags for the tools you use. Add `-g` to install it once for 
 
 ### Option 2: Claude Code plugin
 
-In a Claude Code session:
-
-```
-/plugin marketplace add MayukhBanerjee/agent-memory-audit
-/plugin install agent-memory-audit@agent-memory-audit
-```
-
-Or from a terminal:
+From a terminal:
 
 ```bash
 claude plugin marketplace add MayukhBanerjee/agent-memory-audit
 claude plugin install agent-memory-audit@agent-memory-audit
 ```
 
-Then start a new session, or run `/reload-plugins` in an open one.
+Or inside the Claude Code CLI:
+
+```
+/plugin marketplace add MayukhBanerjee/agent-memory-audit
+/plugin install agent-memory-audit@agent-memory-audit
+```
+
+The `/plugin` command is not available in every Claude Code environment (the VS Code extension's chat panel, for one). If it says so, use the terminal commands above. Then start a new session, or run `/reload-plugins` in an open one.
 
 ### Option 3: copy it by hand
 
