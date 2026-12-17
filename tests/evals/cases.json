@@ -1,0 +1,17 @@
+{
+  "prompt": "Audit the memory architecture of the agent in this repo",
+  "cases": [
+    {
+      "name": "vulnerable-support-agent",
+      "fixture": "examples/vulnerable-support-agent",
+      "must_fail": ["S1", "S2", "S7", "C1", "C3", "R1"],
+      "no_fail_at_or_above": null
+    },
+    {
+      "name": "safe-support-agent",
+      "fixture": "examples/safe-support-agent",
+      "must_fail": [],
+      "no_fail_at_or_above": "High"
+    }
+  ]
+}
