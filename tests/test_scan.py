@@ -94,6 +94,12 @@ class ScannerTest(unittest.TestCase):
         self.assertFalse(any(f.startswith("linked_dir/") for f in files))
         self.assertEqual(result["skipped"]["symlink_outside_root"], 1)
 
+    def test_skips_its_own_installed_copy(self):
+        for skills_dir in (".agents/skills", ".claude/skills"):
+            write(self.root / skills_dir / "agent-memory-audit" / "references" / "checks.md", "history.append(x)\n")
+        _, result = self.run_cli(self.root)
+        self.assertFalse(any("agent-memory-audit/" in m["file"] for m in result["matches"]))
+
     def test_rejects_missing_path(self):
         out = subprocess.run([sys.executable, str(SCANNER), str(self.root / "nope")], capture_output=True, text=True)
         self.assertEqual(out.returncode, 2)

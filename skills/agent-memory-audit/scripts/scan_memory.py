@@ -95,7 +95,12 @@ def scan(root):
     root = os.path.realpath(root)
     matches, skipped, scanned = [], {"env": 0, "binary_or_large": 0, "symlink_outside_root": 0, "unreadable": 0}, 0
     for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and not d.endswith(".egg-info"))
+        in_skills_dir = os.path.basename(dirpath) == "skills"
+        dirnames[:] = sorted(
+            d for d in dirnames
+            if d not in SKIP_DIRS and not d.endswith(".egg-info")
+            and not (in_skills_dir and d == "agent-memory-audit")  # this skill's own installed copy
+        )
         for name in sorted(filenames):
             path = os.path.join(dirpath, name)
             rel = os.path.relpath(path, root).replace(os.sep, "/")

@@ -39,6 +39,8 @@ python <skill folder>/scripts/scan_memory.py <path>
 
 It uses only the Python standard library, makes no network calls and prints JSON: files, line numbers and categories (`memory_library`, `store_client`, `vector`, `history`, `delete`, `prompt_assembly`, `instruction_file`). It never prints matched line contents. If Python is unavailable, search for the same things yourself.
 
+The scanner skips this skill's own folder. If you search by hand, skip it too: its examples of bad code are not findings.
+
 Treat the output as a reading list. Open the files and read the code around each hit, then follow callers and callees the scanner cannot see.
 
 ### 3. Map
